@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+   
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="overlay">
+<div class="container">
+{% if mode == "medicine" %}
+    <h1>Results for Medicine: "{{ med_query }}"</h1>
+{% elif mode == "disease" %}
+    <h1>Results for Disease / Condition: "{{ med_query }}"</h1>
+{% else %}
+    <h1>Search Results</h1>
+{% endif %}
+
+
+    <div class="table-wrapper">
+        <div class="table-block">
+            <h2>Allopathy (Standard Medicines)</h2>
+            {% if allo %}
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Brand</th>
+                    <th>Composition</th>
+                    <th>Price</th>
+                
+                </tr>
+            {% for row in allo %}
+                <tr class="{% if cheapest and row['name'] == cheapest['name'] %}cheapest-row{% endif %}">
+                    <td>{{ row['name'] }}</td>
+                    <td>{{ row['brand'] }}</td>
+                    <td>{{ row['composition'] }}</td>
+                    <td>₹{{ '%.2f'|format(row['price']) }}</td>
+                </tr>
+            {% endfor %}
+            </table>
+            {% if cheapest %}
+                <p><strong>Most Affordable Option:</strong> {{ cheapest['name'] }} (₹{{ '%.2f'|format(cheapest['price']) }})</p>
+
+            {% endif %}
+            {% else %}
+                <p>No allopathic records found.</p>
+            {% endif %}
+        </div>
+ {% if mode == "disease" %}
+        <div class="table-block">
+            <h2>Ayurveda (Natural Remedies)</h2>
+            {% if ayur %}
+            <table>
+                <tr>
+                    <th>Disease</th>
+                    <th>Herbs</th>
+                    <th>Formulation</th>
+                    <th>Diet and Lifestyle Recommendations</th>
+                    <th>Yoga & Physical Therapy</th>
+                </tr>
+                {% for row in ayur %}
+                <tr>
+                    <td>{{ row['disease'] }}</td>
+                    <td>{{ row['herbs'] }}</td>
+                    <td>{{ row['formulation'] }}</td>
+                    <td>{{ row['Diet and Lifestyle Recommendations'] }}</td>
+                      <td>{{ row['Yoga & Physical Therapy'] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+                <p>No ayurvedic suggestions for this query.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div style="text-align:center; margin-top: 20px;">
+       <a class="nav-link" href="{{ url_for('index') }}">New Search</a>
+
+    </div>
+</div>
+</div>
+</body>
+</html>

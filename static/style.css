@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
+
+:root {
+    --gold: #ffb347;
+    --gold-subtle: #ffd966;
+    --cyan-subtle: #00d4ff;
+    --bg-dark: #0a0e14;
+    --glass-bg: rgba(0, 0, 0, 0.7);
+    --border-white: rgba(255, 255, 255, 0.8);
+    --border-dim: rgba(255, 255, 255, 0.2);
+}
+
+body {
+    background: var(--bg-dark) url('medicine.jpg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    color: #ffffff;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.8);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border-dim);
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold-subtle);
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+h2,
+h3 {
+    color: var(--gold-subtle);
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 25px;
+}
+
+form {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+input[type="text"] {
+    width: 60%;
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: 1px solid var(--border-dim);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+button,
+.ocr-submit-btn {
+    padding: 8px 25px;
+    margin-left: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-white);
+    background: #000000;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    /* No transition for static feel */
+}
+
+button:hover,
+.ocr-submit-btn:hover {
+    background: #222222;
+    /* No scale or shadow hovr */
+}
+
+.ocr-submit-btn {
+    padding: 12px 35px;
+    font-size: 14px;
+    margin: 20px auto;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 8px;
+}
+
+.nav-link {
+    color: var(--gold-subtle);
+    margin: 0 15px;
+    text-decoration: underline;
+    font-size: 14px;
+}
+
+/* Custom File Input matching reference */
+.file-upload-wrapper {
+    width: 70%;
+    margin: 0 auto 20px auto;
+    border: 1px dashed var(--cyan-subtle);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    opacity: 0.8;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.custom-file-btn {
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--cyan-subtle);
+    border: 1px solid var(--cyan-subtle);
+    padding: 6px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Results Display */
+.match-badge {
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+.match-high {
+    background: rgba(0, 255, 0, 0.1);
+    color: #00ff00;
+    border: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+.match-mid {
+    background: rgba(255, 204, 0, 0.1);
+    color: #ffcc00;
+    border: 1px solid rgba(255, 204, 0, 0.2);
+}
+
+.match-low {
+    background: rgba(255, 145, 0, 0.1);
+    color: #ff9100;
+    border: 1px solid rgba(255, 145, 0, 0.2);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 14px;
+    /* Static, no hover animations */
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+.extracted-as {
+    display: block;
+    font-size: 11px;
+    opacity: 0.5;
+    margin-top: 3px;
+    color: var(--cyan-subtle);
+}
+
+/* Table & Results Page Styling */
+.table-wrapper {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.table-block {
+    margin-bottom: 40px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th {
+    text-align: left;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 12px 8px;
+    border-bottom: 2px solid var(--border-white);
+    text-transform: capitalize;
+}
+
+td {
+    padding: 15px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 13px;
+    color: #ffffff;
+    vertical-align: top;
+    line-height: 1.4;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.cheapest-row {
+    background-color: rgba(76, 175, 80, 0.35);
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.cheapest-row td {
+    color: #ffffff !important;
+}
+
+h2 {
+    color: var(--gold-subtle);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+strong {
+    color: var(--gold-subtle);
+}
+
+.nav-link {
+    color: var(--gold-subtle);
+    font-weight: 600;
+}

@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+   
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="overlay">
+<div class="container">
+    <h1>AI-Based Medicine & Ayurveda Comparison</h1>
+    <h2>Disease / Condition-Based Suggestions</h2>
+    <p style="text-align:center;">Get both allopathic and ayurvedic Medicines</p>
+
+    <div style="text-align:center; margin-bottom: 15px;">
+        <a class="nav-link" href="{{ url_for('index') }}">Search by Medicine</a> |
+        <a class="nav-link" href="{{ url_for('disease') }}">Search by Disease / Condition</a>
+    </div>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+        <input type="text" name="disease_name" placeholder="Enter disease / condition (e.g., fever, cough)" required>
+        <button type="submit">Search</button>
+    </form>
+    <h3>Search Medicine Using Image (OCR)</h3>
+<form action="/ocr_search" method="post" enctype="multipart/form-data">
+    <input type="file" name="image" accept="image/*" required>
+    <button type="submit">Upload Image & Search</button>
+</form>
+
+{% if text %}
+  <h3>OCR Output:</h3>
+  <pre>{{ text }}</pre>
+{% endif %}
+</div>
+</div>
+</body>
+</html>
